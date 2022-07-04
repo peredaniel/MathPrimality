@@ -16,13 +16,13 @@ class PrimeList {
     let primes: [Int]
 
     init(_ limit: Limit) {
-        var primes = [Int]()
-        if limit.rawValue <= Limit.upTo100000.rawValue,
-            let url = Bundle(for: PrimeList.self).url(forResource: Limit.upTo100000.filename, withExtension: "json"),
-            let data = try? Data(contentsOf: url) {
-            primes += (try? JSONDecoder().decode([Int].self, from: data)) ?? []
+        if let url = Bundle(for: PrimeList.self).url(forResource: limit.filename, withExtension: "json"),
+           let data = try? Data(contentsOf: url),
+           let primes = try? JSONDecoder().decode([Int].self, from: data) {
+            self.primes = primes
+        } else {
+            primes = []
         }
-        self.primes = primes
     }
 }
 
