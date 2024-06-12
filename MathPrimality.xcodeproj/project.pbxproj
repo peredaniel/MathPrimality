@@ -13,7 +13,6 @@
 		9F07621C232F74D800B20563 /* PriorityQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F07621B232F74D800B20563 /* PriorityQueue.swift */; };
 		9F076220232F7B0000B20563 /* Heap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F07621F232F7B0000B20563 /* Heap.swift */; };
 		9F076222232F7BC600B20563 /* EratosthenesSieveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F076221232F7BC600B20563 /* EratosthenesSieveTests.swift */; };
-		9F076225232F7BFC00B20563 /* MathPrimality.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9F03514C232B6F7700D94D0B /* MathPrimality.framework */; };
 		9F076227232F850D00B20563 /* ListNumbers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F076226232F850D00B20563 /* ListNumbers.swift */; };
 		9F07622C232F8E1800B20563 /* Primes_0_100000.json in Resources */ = {isa = PBXBuildFile; fileRef = 9F07622B232F8E1800B20563 /* Primes_0_100000.json */; };
 		9F076245232F9A2800B20563 /* MathPrimality.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9F03514C232B6F7700D94D0B /* MathPrimality.framework */; };
@@ -34,16 +33,10 @@
 		9F805687232BF7AF00630BD4 /* PrimalityTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F805686232BF7AF00630BD4 /* PrimalityTest.swift */; };
 		9F80568A232BF9F800630BD4 /* FermatPrimalityTestTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F805689232BF9F800630BD4 /* FermatPrimalityTestTests.swift */; };
 		9F80568C232BFB5500630BD4 /* MillerRabinPrimalityTestTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F80568B232BFB5500630BD4 /* MillerRabinPrimalityTestTests.swift */; };
-		9F8056A4232BFBC400630BD4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9F8056A3232BFBC400630BD4 /* Assets.xcassets */; };
-		9F8056A7232BFBD100630BD4 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9F8056A5232BFBD000630BD4 /* LaunchScreen.storyboard */; };
-		9F8056A8232BFBD100630BD4 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9F8056A6232BFBD100630BD4 /* Main.storyboard */; };
-		9F8056B4232BFBDC00630BD4 /* UIButton+Gradient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8056AA232BFBDB00630BD4 /* UIButton+Gradient.swift */; };
-		9F8056B6232BFBDC00630BD4 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8056AD232BFBDB00630BD4 /* MainViewController.swift */; };
-		9F8056B7232BFBDC00630BD4 /* PrimeListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8056AF232BFBDC00630BD4 /* PrimeListViewModel.swift */; };
-		9F8056B8232BFBDC00630BD4 /* PrimeListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8056B0232BFBDC00630BD4 /* PrimeListViewController.swift */; };
-		9F8056B9232BFBDC00630BD4 /* SinglePrimeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8056B2232BFBDC00630BD4 /* SinglePrimeViewController.swift */; };
-		9F8056BA232BFBDC00630BD4 /* SinglePrimeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8056B3232BFBDC00630BD4 /* SinglePrimeViewModel.swift */; };
-		9F8056BC232BFBE300630BD4 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8056BB232BFBE300630BD4 /* AppDelegate.swift */; };
+		9F9CBAE528741B5B008A8476 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F9CBAE328741B5B008A8476 /* ContentView.swift */; };
+		9F9CBAE628741B5B008A8476 /* OptimusPrimeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F9CBAE428741B5B008A8476 /* OptimusPrimeApp.swift */; };
+		9F9CBAEA28741B67008A8476 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9F9CBAE828741B67008A8476 /* Preview Assets.xcassets */; };
+		9F9CBAEB28741B67008A8476 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9F9CBAE928741B67008A8476 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -86,18 +79,11 @@
 		9F805686232BF7AF00630BD4 /* PrimalityTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimalityTest.swift; sourceTree = "<group>"; };
 		9F805689232BF9F800630BD4 /* FermatPrimalityTestTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FermatPrimalityTestTests.swift; sourceTree = "<group>"; };
 		9F80568B232BFB5500630BD4 /* MillerRabinPrimalityTestTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MillerRabinPrimalityTestTests.swift; sourceTree = "<group>"; };
-		9F805691232BFB9000630BD4 /* OptimusPrime.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OptimusPrime.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		9F80569F232BFB9300630BD4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		9F8056A3232BFBC400630BD4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		9F8056A5232BFBD000630BD4 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
-		9F8056A6232BFBD100630BD4 /* Main.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Main.storyboard; sourceTree = "<group>"; };
-		9F8056AA232BFBDB00630BD4 /* UIButton+Gradient.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UIButton+Gradient.swift"; sourceTree = "<group>"; };
-		9F8056AD232BFBDB00630BD4 /* MainViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
-		9F8056AF232BFBDC00630BD4 /* PrimeListViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PrimeListViewModel.swift; sourceTree = "<group>"; };
-		9F8056B0232BFBDC00630BD4 /* PrimeListViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PrimeListViewController.swift; sourceTree = "<group>"; };
-		9F8056B2232BFBDC00630BD4 /* SinglePrimeViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SinglePrimeViewController.swift; sourceTree = "<group>"; };
-		9F8056B3232BFBDC00630BD4 /* SinglePrimeViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SinglePrimeViewModel.swift; sourceTree = "<group>"; };
-		9F8056BB232BFBE300630BD4 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		9F9CBAD528741B40008A8476 /* OptimusPrime.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OptimusPrime.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9F9CBAE328741B5B008A8476 /* ContentView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		9F9CBAE428741B5B008A8476 /* OptimusPrimeApp.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OptimusPrimeApp.swift; sourceTree = "<group>"; };
+		9F9CBAE828741B67008A8476 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		9F9CBAE928741B67008A8476 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -131,11 +117,10 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		9F80568E232BFB9000630BD4 /* Frameworks */ = {
+		9F9CBAD228741B40008A8476 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9F076225232F7BFC00B20563 /* MathPrimality.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -149,7 +134,7 @@
 				9F076241232F9A2800B20563 /* MathPrimalityPerformanceTests */,
 				9F035159232B6F7700D94D0B /* MathPrimalityTests */,
 				9F076223232F7BE100B20563 /* MathPrimalityTestsHelpers */,
-				9F805692232BFB9100630BD4 /* OptimusPrime */,
+				9F9CBAD628741B40008A8476 /* OptimusPrime */,
 				9F03514D232B6F7700D94D0B /* Products */,
 				9F076224232F7BFC00B20563 /* Frameworks */,
 			);
@@ -160,9 +145,9 @@
 			children = (
 				9F03514C232B6F7700D94D0B /* MathPrimality.framework */,
 				9F035155232B6F7700D94D0B /* MathPrimalityTests.xctest */,
-				9F805691232BFB9000630BD4 /* OptimusPrime.app */,
 				9F076240232F9A2800B20563 /* MathPrimalityPerformanceTests.xctest */,
 				9F17D2BF232FCC7E000D71B9 /* MathPrimality.framework */,
+				9F9CBAD528741B40008A8476 /* OptimusPrime.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -238,25 +223,6 @@
 			path = MathPrimalityPerformanceTests;
 			sourceTree = "<group>";
 		};
-		9F07624D232F9EC000B20563 /* Screens */ = {
-			isa = PBXGroup;
-			children = (
-				9F8056AE232BFBDC00630BD4 /* PrimeList */,
-				9F8056AB232BFBDB00630BD4 /* Main */,
-				9F8056B1232BFBDC00630BD4 /* SinglePrime */,
-			);
-			path = Screens;
-			sourceTree = "<group>";
-		};
-		9F07624E232F9ECC00B20563 /* Storyboards */ = {
-			isa = PBXGroup;
-			children = (
-				9F8056A5232BFBD000630BD4 /* LaunchScreen.storyboard */,
-				9F8056A6232BFBD100630BD4 /* Main.storyboard */,
-			);
-			path = Storyboards;
-			sourceTree = "<group>";
-		};
 		9F07624F232FB0E000B20563 /* Sieves */ = {
 			isa = PBXGroup;
 			children = (
@@ -303,51 +269,31 @@
 			path = PrimalityTestsTests;
 			sourceTree = "<group>";
 		};
-		9F805692232BFB9100630BD4 /* OptimusPrime */ = {
+		9F9CBAD628741B40008A8476 /* OptimusPrime */ = {
 			isa = PBXGroup;
 			children = (
-				9F8056BB232BFBE300630BD4 /* AppDelegate.swift */,
-				9F8056A9232BFBDB00630BD4 /* Extensions */,
-				9F07624D232F9EC000B20563 /* Screens */,
-				9F07624E232F9ECC00B20563 /* Storyboards */,
-				9F8056A3232BFBC400630BD4 /* Assets.xcassets */,
-				9F80569F232BFB9300630BD4 /* Info.plist */,
+				9F9CBAE328741B5B008A8476 /* ContentView.swift */,
+				9F9CBAE428741B5B008A8476 /* OptimusPrimeApp.swift */,
+				9F9CBAE928741B67008A8476 /* Assets.xcassets */,
+				9F9CBAE728741B67008A8476 /* Preview Content */,
+				9F9CBADD28741B42008A8476 /* Preview Content */,
 			);
 			path = OptimusPrime;
 			sourceTree = "<group>";
 		};
-		9F8056A9232BFBDB00630BD4 /* Extensions */ = {
+		9F9CBADD28741B42008A8476 /* Preview Content */ = {
 			isa = PBXGroup;
 			children = (
-				9F8056AA232BFBDB00630BD4 /* UIButton+Gradient.swift */,
 			);
-			path = Extensions;
+			path = "Preview Content";
 			sourceTree = "<group>";
 		};
-		9F8056AB232BFBDB00630BD4 /* Main */ = {
+		9F9CBAE728741B67008A8476 /* Preview Content */ = {
 			isa = PBXGroup;
 			children = (
-				9F8056AD232BFBDB00630BD4 /* MainViewController.swift */,
+				9F9CBAE828741B67008A8476 /* Preview Assets.xcassets */,
 			);
-			path = Main;
-			sourceTree = "<group>";
-		};
-		9F8056AE232BFBDC00630BD4 /* PrimeList */ = {
-			isa = PBXGroup;
-			children = (
-				9F8056B0232BFBDC00630BD4 /* PrimeListViewController.swift */,
-				9F8056AF232BFBDC00630BD4 /* PrimeListViewModel.swift */,
-			);
-			path = PrimeList;
-			sourceTree = "<group>";
-		};
-		9F8056B1232BFBDC00630BD4 /* SinglePrime */ = {
-			isa = PBXGroup;
-			children = (
-				9F8056B2232BFBDC00630BD4 /* SinglePrimeViewController.swift */,
-				9F8056B3232BFBDC00630BD4 /* SinglePrimeViewModel.swift */,
-			);
-			path = SinglePrime;
+			path = "Preview Content";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -444,13 +390,13 @@
 			productReference = 9F17D2BF232FCC7E000D71B9 /* MathPrimality.framework */;
 			productType = "com.apple.product-type.framework";
 		};
-		9F805690232BFB9000630BD4 /* OptimusPrime */ = {
+		9F9CBAD428741B40008A8476 /* OptimusPrime */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 9F8056A0232BFB9300630BD4 /* Build configuration list for PBXNativeTarget "OptimusPrime" */;
+			buildConfigurationList = 9F9CBAE028741B42008A8476 /* Build configuration list for PBXNativeTarget "OptimusPrime" */;
 			buildPhases = (
-				9F80568D232BFB9000630BD4 /* Sources */,
-				9F80568E232BFB9000630BD4 /* Frameworks */,
-				9F80568F232BFB9000630BD4 /* Resources */,
+				9F9CBAD128741B40008A8476 /* Sources */,
+				9F9CBAD228741B40008A8476 /* Frameworks */,
+				9F9CBAD328741B40008A8476 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -458,7 +404,7 @@
 			);
 			name = OptimusPrime;
 			productName = OptimusPrime;
-			productReference = 9F805691232BFB9000630BD4 /* OptimusPrime.app */;
+			productReference = 9F9CBAD528741B40008A8476 /* OptimusPrime.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -467,7 +413,7 @@
 		9F035143232B6F7700D94D0B /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastSwiftUpdateCheck = 1030;
+				LastSwiftUpdateCheck = 1340;
 				LastUpgradeCheck = 1030;
 				ORGANIZATIONNAME = "Pedro Daniel Prieto Martínez";
 				TargetAttributes = {
@@ -482,8 +428,8 @@
 					9F07623F232F9A2800B20563 = {
 						CreatedOnToolsVersion = 10.3;
 					};
-					9F805690232BFB9000630BD4 = {
-						CreatedOnToolsVersion = 10.3;
+					9F9CBAD428741B40008A8476 = {
+						CreatedOnToolsVersion = 13.4.1;
 					};
 				};
 			};
@@ -504,7 +450,7 @@
 				9F17D2B0232FCC7E000D71B9 /* MathPrimality-tvOS */,
 				9F07623F232F9A2800B20563 /* MathPrimalityPerformanceTests */,
 				9F035154232B6F7700D94D0B /* MathPrimalityTests */,
-				9F805690232BFB9000630BD4 /* OptimusPrime */,
+				9F9CBAD428741B40008A8476 /* OptimusPrime */,
 			);
 		};
 /* End PBXProject section */
@@ -540,13 +486,12 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		9F80568F232BFB9000630BD4 /* Resources */ = {
+		9F9CBAD328741B40008A8476 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9F8056A8232BFBD100630BD4 /* Main.storyboard in Resources */,
-				9F8056A4232BFBC400630BD4 /* Assets.xcassets in Resources */,
-				9F8056A7232BFBD100630BD4 /* LaunchScreen.storyboard in Resources */,
+				9F9CBAEB28741B67008A8476 /* Assets.xcassets in Resources */,
+				9F9CBAEA28741B67008A8476 /* Preview Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -601,17 +546,12 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		9F80568D232BFB9000630BD4 /* Sources */ = {
+		9F9CBAD128741B40008A8476 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9F8056BC232BFBE300630BD4 /* AppDelegate.swift in Sources */,
-				9F8056BA232BFBDC00630BD4 /* SinglePrimeViewModel.swift in Sources */,
-				9F8056B9232BFBDC00630BD4 /* SinglePrimeViewController.swift in Sources */,
-				9F8056B7232BFBDC00630BD4 /* PrimeListViewModel.swift in Sources */,
-				9F8056B8232BFBDC00630BD4 /* PrimeListViewController.swift in Sources */,
-				9F8056B4232BFBDC00630BD4 /* UIButton+Gradient.swift in Sources */,
-				9F8056B6232BFBDC00630BD4 /* MainViewController.swift in Sources */,
+				9F9CBAE528741B5B008A8476 /* ContentView.swift in Sources */,
+				9F9CBAE628741B5B008A8476 /* OptimusPrimeApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -683,7 +623,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -741,7 +681,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -765,7 +705,7 @@
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				INFOPLIST_FILE = MathPrimality/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -792,7 +732,7 @@
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				INFOPLIST_FILE = MathPrimality/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -904,7 +844,7 @@
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 3;
-				TVOS_DEPLOYMENT_TARGET = 10.0;
+				TVOS_DEPLOYMENT_TARGET = 12.0;
 			};
 			name = Debug;
 		};
@@ -932,43 +872,69 @@
 				SKIP_INSTALL = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 3;
-				TVOS_DEPLOYMENT_TARGET = 10.0;
+				TVOS_DEPLOYMENT_TARGET = 12.0;
 			};
 			name = Release;
 		};
-		9F8056A1232BFB9300630BD4 /* Debug */ = {
+		9F9CBAE128741B42008A8476 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CODE_SIGN_STYLE = Automatic;
-				INFOPLIST_FILE = OptimusPrime/Info.plist;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"OptimusPrime/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.5;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.prietomartinez.OptimusPrime;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2 ";
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
-		9F8056A2232BFB9300630BD4 /* Release */ = {
+		9F9CBAE228741B42008A8476 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CODE_SIGN_STYLE = Automatic;
-				INFOPLIST_FILE = OptimusPrime/Info.plist;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"OptimusPrime/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.5;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.prietomartinez.OptimusPrime;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2 ";
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -1020,11 +986,11 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		9F8056A0232BFB9300630BD4 /* Build configuration list for PBXNativeTarget "OptimusPrime" */ = {
+		9F9CBAE028741B42008A8476 /* Build configuration list for PBXNativeTarget "OptimusPrime" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				9F8056A1232BFB9300630BD4 /* Debug */,
-				9F8056A2232BFB9300630BD4 /* Release */,
+				9F9CBAE128741B42008A8476 /* Debug */,
+				9F9CBAE228741B42008A8476 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
