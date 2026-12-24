@@ -14,10 +14,10 @@ public enum MillerRabinPrimalityTest: PrimalityTest {
     /// Bases that make the test deterministic for every 64-bit integer.
     static let deterministicBases: [UInt64] = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]
 
-    public static func test<R: RandomNumberGenerator>(
+    public static func test(
         _ n: UInt64,
         iterations k: Int,
-        using generator: inout R
+        using generator: inout some RandomNumberGenerator
     ) -> Bool {
         precondition(k >= 0, "The number of iterations must not be negative")
         if n < 2 { return false }

@@ -8,7 +8,7 @@ public final class PrimeList {
 
         var filename: String {
             switch self {
-            case .upTo100000: return "Primes_0_100000"
+            case .upTo100000: "Primes_0_100000"
             }
         }
     }
@@ -18,8 +18,9 @@ public final class PrimeList {
     public init(_ limit: Limit) {
         var primes = [Int]()
         if limit.rawValue <= Limit.upTo100000.rawValue,
-            let url = Bundle.module.url(forResource: Limit.upTo100000.filename, withExtension: "json"),
-            let data = try? Data(contentsOf: url) {
+           let url = Bundle.module.url(forResource: Limit.upTo100000.filename, withExtension: "json"),
+           let data = try? Data(contentsOf: url)
+        {
             primes += (try? JSONDecoder().decode([Int].self, from: data)) ?? []
         }
         self.primes = primes
@@ -28,6 +29,6 @@ public final class PrimeList {
 
 public enum CarmichaelNumbersList {
     public static let numbers = [
-        561, 1105, 1729, 2465, 2821, 6601, 8911, 10585, 15841, 29341, 41041, 46657, 52633, 62745, 63973, 75361
+        561, 1105, 1729, 2465, 2821, 6601, 8911, 10585, 15841, 29341, 41041, 46657, 52633, 62745, 63973, 75361,
     ]
 }

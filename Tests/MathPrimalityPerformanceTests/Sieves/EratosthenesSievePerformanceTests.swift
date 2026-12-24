@@ -1,12 +1,12 @@
 //  Copyright © 2019 Pedro Daniel Prieto Martínez. Distributed under MIT License.
 
-@testable import MathPrimality
+import MathPrimality
 import MathPrimalityTestSupport
 import XCTest
 
 final class EratosthenesSievePerformanceTests: XCTestCase {
     func testPerformanceSieveComputingSumOfPrimesUpTo1_000_000() {
-        let limit = 1000000
+        let limit = 1_000_000
         measure {
             _ = EratosthenesSieve(upTo: limit).reduce(0, +)
         }
@@ -22,9 +22,10 @@ final class EratosthenesSievePerformanceTests: XCTestCase {
     }
 
     func testPerformanceSieveComputingPrimeNumber1_000_001() {
-        // The bounded version of Eratosthenes Sieve does not allow us to compute any primer number greater than the limit.
+        // The bounded version of Eratosthenes Sieve does not allow us to compute any primer number greater than the
+        // limit.
         // Therefore, the computation has "no memory" and any previous computations are lost.
-        let limit = 1000001
+        let limit = 1_000_001
         measure {
             _ = EratosthenesSieve(upTo: limit).max()
         }

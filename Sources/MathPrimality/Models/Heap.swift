@@ -25,7 +25,8 @@
  */
 
 /// A heap is a binary tree that lives inside an array, so it doesn't use parent/child pointers.
-/// The tree is partially sorted according to something called the "heap property" that determines the order of the nodes in the tree.
+/// The tree is partially sorted according to something called the "heap property" that determines the order of the
+/// nodes in the tree.
 ///
 /// Common uses for heap:
 ///
@@ -70,18 +71,18 @@ struct Heap<T> {
     }
 
     var isEmpty: Bool {
-        return elements.isEmpty
+        elements.isEmpty
     }
 
     var count: Int {
-        return elements.count
+        elements.count
     }
 
     /// Returns the index of the parent of the element at index i.
     /// The element at index 0 is the root of the tree and has no parent.
     ///
     @inline(__always) private func indexOfParent(_ i: Int) -> Int {
-        return (i - 1) / 2
+        (i - 1) / 2
     }
 
     /// Returns the index of the left child of the element at index i.
@@ -89,7 +90,7 @@ struct Heap<T> {
     /// there is no left child.
     ///
     @inline(__always) private func indexOfLeftChild(_ i: Int) -> Int {
-        return 2 * i + 1
+        2 * i + 1
     }
 
     /// Returns the index of the right child of the element at index i.
@@ -97,14 +98,14 @@ struct Heap<T> {
     /// there is no right child.
     ///
     @inline(__always) private func indexOfRightChild(_ i: Int) -> Int {
-        return 2 * i + 2
+        2 * i + 2
     }
 
     /// Returns the maximum value in the heap (for a max-heap) or the minimum
     /// value (for a min-heap).
     ///
     func peek() -> T? {
-        return elements.first
+        elements.first
     }
 
     /// Adds a new value to the heap. This reorders the heap so that the max-heap
@@ -221,7 +222,7 @@ extension Heap where T: Equatable {
     /// Searches the heap for the given element. Performance: O(n).
     ///
     func index(of element: T) -> Int? {
-        return index(of: element, 0)
+        index(of: element, 0)
     }
 
     private func index(of element: T, _ i: Int) -> Int? {

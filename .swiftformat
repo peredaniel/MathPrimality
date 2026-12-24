@@ -1,33 +1,39 @@
---allman false
---binarygrouping none
---closingparen balanced
---commas inline
---conflictmarkers reject
---decimalgrouping none
---elseposition same-line
---empty void
---exponentcase lowercase
---exponentgrouping disabled
---fractiongrouping disabled
---fragment false
---header ignore
---hexgrouping none
---hexliteralcase uppercase
---ifdef indent
---importgrouping alphabetized
+# SwiftFormat configuration (https://github.com/nicklockwood/SwiftFormat), tested with 0.64.
+--swift-version 6.0
+--exclude .build,Example/OptimusPrime.xcodeproj
+
+# Layout
 --indent 4
---indentcase false
+--indent-case false
+--ifdef indent
+--xcode-indentation disabled
 --linebreaks lf
---octalgrouping none
---operatorfunc spaced
---patternlet inline
---ranges no-space
+--trim-whitespace always
+--allman false
+--else-position same-line
+--closing-paren balanced
+--wrap-arguments before-first
+--wrap-parameters before-first
+--wrap-collections before-first
+--max-width 120
+
+# Syntax
 --self remove
---selfrequired 
 --semicolons never
---stripunusedargs always
---trailingclosures 
---trimwhitespace always
---wraparguments before-first
---wrapcollections before-first
---xcodeindentation disabled
+--void-type void
+--ranges no-space
+--operator-func spaced
+--pattern-let inline
+--strip-unused-args always
+--import-grouping alpha
+--header ignore
+
+# Numbers: group decimals of 6 or more digits as 1_000_000
+--decimal-grouping 3,6
+--binary-grouping none
+--octal-grouping none
+--hex-grouping none
+--fraction-grouping disabled
+--exponent-grouping disabled
+--hex-literal-case uppercase
+--exponent-case lowercase

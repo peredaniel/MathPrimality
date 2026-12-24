@@ -16,7 +16,7 @@ public protocol PrimalityTest {
     ///   - k: The number of random bases to try, or `0` to run the deterministic version.
     ///   - generator: The random number generator used to pick bases when `k > 0`.
     /// - Returns: `true` if `n` is (probably) prime, `false` if it is certainly composite.
-    static func test<R: RandomNumberGenerator>(_ n: UInt64, iterations k: Int, using generator: inout R) -> Bool
+    static func test(_ n: UInt64, iterations k: Int, using generator: inout some RandomNumberGenerator) -> Bool
 }
 
 public extension PrimalityTest {
@@ -27,7 +27,7 @@ public extension PrimalityTest {
     }
 
     /// Tests `n` for primality. Negative numbers are never prime.
-    static func test<R: RandomNumberGenerator>(_ n: Int, iterations k: Int, using generator: inout R) -> Bool {
+    static func test(_ n: Int, iterations k: Int, using generator: inout some RandomNumberGenerator) -> Bool {
         guard let n = UInt64(exactly: n) else { return false }
         return test(n, iterations: k, using: &generator)
     }

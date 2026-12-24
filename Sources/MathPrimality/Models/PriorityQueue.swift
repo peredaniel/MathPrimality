@@ -35,7 +35,7 @@
 struct PriorityQueue<T> {
     private var heap: Heap<T>
 
-    /*
+    /**
      To create a max-priority queue, supply a > sort function. For a min-priority
      queue, use <.
      */
@@ -44,15 +44,15 @@ struct PriorityQueue<T> {
     }
 
     var isEmpty: Bool {
-        return heap.isEmpty
+        heap.isEmpty
     }
 
     var count: Int {
-        return heap.count
+        heap.count
     }
 
     func peek() -> T? {
-        return heap.peek()
+        heap.peek()
     }
 
     mutating func enqueue(_ element: T) {
@@ -60,10 +60,10 @@ struct PriorityQueue<T> {
     }
 
     mutating func dequeue() -> T? {
-        return heap.remove()
+        heap.remove()
     }
 
-    /*
+    /**
      Allows you to change the priority of an element. In a max-priority queue,
      the new priority should be larger than the old one; in a min-priority queue
      it should be smaller.
@@ -80,6 +80,6 @@ struct PriorityQueue<T> {
 
 extension PriorityQueue where T: Equatable {
     func index(of element: T) -> Int? {
-        return heap.index(of: element)
+        heap.index(of: element)
     }
 }

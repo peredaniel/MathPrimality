@@ -15,10 +15,10 @@
 ///
 /// - Returns: `true` if `n` is probably prime (or a Carmichael number), `false` if it is composite.
 public enum FermatPrimalityTest: PrimalityTest {
-    public static func test<R: RandomNumberGenerator>(
+    public static func test(
         _ n: UInt64,
         iterations k: Int,
-        using generator: inout R
+        using generator: inout some RandomNumberGenerator
     ) -> Bool {
         precondition(k >= 0, "The number of iterations must not be negative")
         if n == 2 || n == 3 { return true }
@@ -40,9 +40,9 @@ public enum FermatPrimalityTest: PrimalityTest {
     }
 
     /// A random base in `2...(n - 2)` coprime to `n`. Requires `n > 3`.
-    private static func randomCoprimeBase<R: RandomNumberGenerator>(
+    private static func randomCoprimeBase(
         for n: UInt64,
-        using generator: inout R
+        using generator: inout some RandomNumberGenerator
     ) -> UInt64 {
         while true {
             let a = UInt64.random(in: 2...(n - 2), using: &generator)
