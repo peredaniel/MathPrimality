@@ -1,118 +1,121 @@
-# MathPrimality framework
+# MathPrimality
 
-[![Build Status](https://travis-ci.com/peredaniel/MathPrimality.svg?branch=master)](https://travis-ci.com/peredaniel/MathPrimality)
+[![CI](https://github.com/peredaniel/MathPrimality/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/peredaniel/MathPrimality/actions/workflows/ci.yml)
 [![Coverage Status](https://coveralls.io/repos/github/peredaniel/MathPrimality/badge.svg?branch=master)](https://coveralls.io/github/peredaniel/MathPrimality?branch=master)
-[![Carthage compatible](https://img.shields.io/badge/Carthage-compatible-4BC51D.svg?style=flat)](https://github.com/Carthage/Carthage)
+[![Swift Package Manager](https://img.shields.io/badge/SPM-compatible-4BC51D.svg?style=flat)](https://swift.org/package-manager/)
+[![Swift 6](https://img.shields.io/badge/Swift-6-orange.svg)](https://swift.org/)
+[![Platforms](https://img.shields.io/badge/platforms-iOS%20%7C%20tvOS%20%7C%20macOS%20%7C%20watchOS%20%7C%20visionOS%20%7C%20Linux-lightgrey.svg)](#requirements)
 [![License](https://img.shields.io/github/license/peredaniel/MathPrimality)](https://github.com/peredaniel/MathPrimality/blob/master/LICENSE)
-[![Language: Swift 4.2](https://img.shields.io/badge/Swift-4.2-green.svg)](https://swift.org/)
-[![Language: Swift 5.0](https://img.shields.io/badge/Swift-5.0-green.svg)](https://swift.org/)
 
 MathPrimality provides several algorithms to test the primality of a given number. It includes both Fermat and Miller-Rabin primality tests. Also, it includes an implementation of the Eratosthenes Sieve to compute sequences of prime numbers.
 
 ## Purpose and disclaimer
 
-This framework is not intended to be used in production code. This is a repository used as example in talks and tech meetings, to demonstrate usage of unit tests, performance tests, CI setup and coverage reports. Of course, the algorithms provided are accurate and you can use it in your app if needed. Also, I'll keep releases stable. Let me know if there's anything I missed by opening an issue!
+This package is not intended to be used in production code. This is a repository used as example in talks and tech meetings, to demonstrate usage of unit tests, performance tests, CI setup and coverage reports. Of course, the algorithms provided are accurate and you can use it in your app if needed. Also, I'll keep releases stable. Let me know if there's anything I missed by opening an issue!
 
 ## Requirements
 
-| Version | Requirements                           |
-|:--------|:---------------------------------------|
-| 1.0.0.  | Xcode 10.0+<br>Swift 4.2+<br>iOS 10.0+ |
-
-The framework is written using **Swift 5.0**, but there is no code specific to that Swift version. Therefore, it should work with projects using Swift 4.2.
+| Version | Requirements                                                                              |
+|:--------|:------------------------------------------------------------------------------------------|
+| 2.0.0   | Swift 6.0+ (Xcode 16+)<br>iOS 15+, tvOS 15+, macOS 12+, watchOS 8+, visionOS 1+, or Linux |
+| 1.0.0   | Xcode 10.0+<br>Swift 4.2+<br>iOS 10.0+, tvOS 10.0+                                        |
 
 ## Installation
 
-You may install the framework either manually or using Carthage.
+MathPrimality is distributed with the [Swift Package Manager](https://swift.org/package-manager/). Carthage is no longer supported as of version 2.0.0.
 
-### Using Carthage
+### In a package
 
-To use Carthage, first make sure you have installed it and updated it to the latest version by following their instructions on [their repo](https://github.com/Carthage/Carthage).
+Add MathPrimality to the dependencies in your `Package.swift`:
 
-1. Add MathExpression to your `Cartfile`:
-
-```ruby
-github "peredaniel/MathPrimality" ~> 1.0.0
+```swift
+dependencies: [
+    .package(url: "https://github.com/peredaniel/MathPrimality.git", from: "2.0.0"),
+],
 ```
 
-2. Install the new framework by running Carthage:
+And then add it to the targets that use it:
 
+```swift
+.target(name: "YourTarget", dependencies: ["MathPrimality"]),
 ```
-$ carthage update
-```
 
-### Manual installation
+### In an Xcode project
 
-We encourage using Carthage to install your dependencies, but in case you can't use any of these dependency managers, you can install the framework manually as follows:
-
-1. Clone or download this repository.
-2. Drag the folder `Source` contained within the `MathPrimality` folder into your project.
+Choose **File › Add Package Dependencies…**, enter `https://github.com/peredaniel/MathPrimality.git` and pick the version rule **Up to Next Major Version** from `2.0.0`.
 
 ## Getting started
 
-After installing the framework by any means of the above described, you can import the module by adding the following line in the "header" of any of your swift files:
+After installing the package, you can import the module by adding the following line in the "header" of any of your Swift files:
+
 ```swift
 import MathPrimality
 ```
 
+### Is it prime?
+
+The quickest way to test a number is the `isPrime` property, available on every integer type:
+
+```swift
+97.isPrime                         // true
+UInt64(18_446_744_073_709_551_557).isPrime // true, the largest 64-bit prime
+561.isPrime                        // false
+```
+
+It uses the deterministic Miller-Rabin test described below, so the answer is exact for every number up to `UInt64.max`.
+
 ### Primality tests
 
-A "primality test" is any structure conforming to the `PrimalityTest` protocol:
+A "primality test" is any type conforming to the `PrimalityTest` protocol:
+
 ```swift
 public protocol PrimalityTest {
-    static func test(_ n: Int, iterations k: Int) -> Bool
+    static func test(_ n: UInt64, iterations k: Int, using generator: inout some RandomNumberGenerator) -> Bool
 }
 ```
 
+The protocol extension adds overloads that take an `Int` (negative numbers are never prime) and that use the system random number generator, so most of the time you'll simply write `test(number)` or `test(number, iterations: k)`.
+
 The parameters represent the following:
-* `n: Int` is the number that we are testing for primality. It is important to note that the internal implementation of the primality tests, including some default functions implemented as extensions of the protocol, do convert the `Int` instance to a `UInt64` instance to prevent the computations to overflow.
-* `k: Int` is the number of iterations that the primality test must run. Most primality tests, including the two implementations provided, are probabilistic algorithms. That is, algorithms that are run a certain number of times. You may run the deterministic version of the algorithm by passing 0 as a parameter. In most cases, 10 iterations are fast enough and have a sufficiently high rate of success.
+* `n` is the number that we are testing for primality. Both `Int` and `UInt64` are accepted, and all internal computations are done with full-width 64-bit arithmetic, so they don't overflow.
+* `k` is the number of iterations that the primality test must run. Most primality tests, including the two implementations provided, are probabilistic algorithms. That is, algorithms that are run a certain number of times, each time with a random base. You may run the deterministic version of the algorithm by passing 0, which is the default. In most cases, 10 iterations are fast enough and have a sufficiently high rate of success.
+* `generator` is the random number generator used to pick the bases. Pass a seeded generator if you need reproducible results, for instance in tests.
 
 #### Fermat primality test
 
 Fermat primality test is based on the "reverse" of [Fermat's Little Theorem](https://en.wikipedia.org/wiki/Fermat%27s_little_theorem) to test primality. Note that we quote "reverse" in purpose, since Fermat's Little Theorem does have an implication only in one direction (*if a is prime, then ...*). As a consequence, there are composite numbers which give false positives using Fermat's primality test. For instance, all of the [Carmichael Numbers](https://en.wikipedia.org/wiki/Carmichael_number) are composite numbers satisfying the thesis of Fermat's Theorem.
 
-To use Fermat's primality test in our code, we must import the framework in our Swift file:
-```swift
-import MathPrimality
-```
-
-And then we can use the deterministic version of the test wherever we want by using the following code:
+We can use the deterministic version of the test wherever we want by using the following code:
 ```swift
 FermatPrimalityTest.test(number)
 ```
-where `number` is an `Int` instance we want to test for primality.
+The deterministic version checks every base between 2 and `number - 2`, so it is only practical for small numbers.
 
 In case we want to use the probabilistic version, we must use the following code:
 ```swift
 FermatPrimalityTest.test(number, iterations: iterations)
 ```
-where `iterations` is the number of times we want to run the algorithm.
+where `iterations` is the number of random bases we want to try.
 
 #### Miller-Rabin primality test
 
 Miller-Rabin primality uses a different property natural to prime numbers to test for primality, and overcomes the drawback posed by Carmichael Numbers in Fermat's primality test.
 
-To use Miller-Rabin primality test in our code, we must import the framework in our Swift file:
-```swift
-import MathPrimality
-```
-
-And then we can use the deterministic version of the test wherever we want by using the following code:
+We can use the deterministic version of the test wherever we want by using the following code:
 ```swift
 MillerRabinPrimalityTest.test(number)
 ```
-where `number` is an `Int` instance we want to test for primality.
+The deterministic version uses the first twelve primes (2 to 37) as bases. That set is known to give the right answer for every number below 3.3 · 10²⁴, which covers every 64-bit integer, and it takes just twelve rounds.
 
 In case we want to use the probabilistic version, we must use the following code:
 ```swift
 MillerRabinPrimalityTest.test(number, iterations: iterations)
 ```
-where `iterations` is the number of times we want to run the algorithm.
+where `iterations` is the number of random bases we want to try. A composite number passes each round with probability at most 1/4.
 
 ### Sieves
 
-Sieves are algorithms that, given an upper bound, they produce a sequence of prime numbers up to that limit. There are several different implementations of sieves. The most usual (which is the one that we include in the framework) is the [Eratosthenes' Sieve](https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes), but there also exist the [Sundaram's Sieve](https://en.wikipedia.org/wiki/Sieve_of_Sundaram) or the [Atkin's Sieve](https://en.wikipedia.org/wiki/Sieve_of_Atkin).
+Sieves are algorithms that, given an upper bound, they produce a sequence of prime numbers up to that limit. There are several different implementations of sieves. The most usual (which is the one that we include in the package) is the [Eratosthenes' Sieve](https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes), but there also exist the [Sundaram's Sieve](https://en.wikipedia.org/wiki/Sieve_of_Sundaram) or the [Atkin's Sieve](https://en.wikipedia.org/wiki/Sieve_of_Atkin).
 
 #### Eratosthenes' sieve
 
@@ -125,58 +128,82 @@ Eratosthenes' sieve is, in my opinion, the simplest and easiest sieve to underst
 
 In fact, the algorithm can be easily speeded up (quite a lot) just by taking increments of `p` from `p * p` (instead of `2 * p`) to `n` in step 3.
 
-In the implementation provided we use a `Sequence` as the base for our sieve, and then an object conforming to `IteratorProtocol` to generate the prime numbers. To use the sieve in our code we must import the framework in our Swift file:
-```swift
-import MathPrimality
-```
-
-Then we can use the Eratosthenes' sieve to compute the primer numbers up to a certain limit using the following code:
+In the implementation provided, `EratosthenesSieve` is a `Sequence` of `Int`. We can use it to compute the prime numbers up to a certain limit using the following code:
 ```swift
 EratosthenesSieve(upTo: limit)
 ```
-This creates a sequence of integers of all the prime numbers between 2 and `limit` (including `limit` if it's prime).
+This creates a sequence of all the prime numbers between 2 and `limit` (including `limit` if it's prime).
 
-We also include an unbounded version of Eratosthenes' sieve that enables use to compute primes up to any number we want. To do so, we can use the following code:
+We also include an unbounded version of Eratosthenes' sieve that enables us to compute primes up to any number we want. To do so, we can use the following code:
 ```swift
-let sieve = EratosthenesSieve()
-sieve.prefix(n)
+EratosthenesSieve().prefix(n)
 ```
-This creates a sequence of primes of `n` elements.
+This creates a sequence of the first `n` primes.
 
 The main differences between the two implementations are the following:
-* The bounded version of Eratosthenes' computes the sequence up to a certain **upper bound**, whereas the unbounded version does compute the sequence up to a certain **index**. For instance, is we want to compute the list of prime numbers between 1 and 1,000,000, the bounded version's code would read:
+* The bounded version of Eratosthenes' sieve computes the sequence up to a certain **upper bound**, whereas the unbounded version computes the sequence up to a certain **index**. For instance, if we want to compute the list of prime numbers between 1 and 1,000,000, the bounded version's code would read:
 ```swift
-let sieve = EratosthenesSieve(upTo: 1000000)
+EratosthenesSieve(upTo: 1_000_000)
 ```
 On the other hand, the unbounded version would read:
 ```swift
-let sieve = EratosthenesSieve()
-sieve.prefix(78498)
+EratosthenesSieve().prefix(78_498)
 ```
 since 78,498 is the index of the highest prime below 1,000,000.
 * The bounded version of Eratosthenes' sieve is, by far, faster than the unbounded version. So, in case of knowing the upper limit of our sequence, it's better to use this version.
-* The bounded version has no memory. This means that if we use the bounded version to first compute the prime numbers up to 1,000,000 and then we need to compute the prime numbers up to 1,001,000, all of the previous calculations will be lost and we'll need to recompute them. On the other hand, the unbounded version does use the previous calculations, and therefore in the previous example it would only compute the remaining primes.
+* A sieve is a value: every time we iterate it, it starts again from 2. To keep computing primes where a previous computation stopped, keep its iterator instead. With the unbounded version this means previous calculations are never lost:
+```swift
+var primes = EratosthenesSieve().makeIterator()
+let first = primes.next()  // 2
+let second = primes.next() // 3, without recomputing 2
+```
 
 ### Example app: Optimus Prime
 
-This repository includes an example app providing a fun interface to use the unbounded Eratosthenes' Sieve to compute primes up to index 80,000, and list of primes in a closed range contained in 1...80000.
+The `Example` folder contains a SwiftUI app (iOS 17+) that uses the package to check whether any 64-bit number is prime, find the n-th prime up to the millionth, and list the primes in a range up to 10,000,000. Open `Example/OptimusPrime.xcodeproj` and run the `OptimusPrime` scheme.
+
+## Migrating from 1.x
+
+Version 2.0.0 contains breaking changes:
+* **Swift Package Manager only.** Carthage support and the Xcode framework project are gone.
+* **Sieves are values.** In 1.x, a single `EratosthenesSieve` instance shared one iterator, so iterating it twice continued where the first iteration stopped. In 2.0, each iteration starts from 2. Keep an iterator from `makeIterator()` if you relied on the old behaviour.
+* **`PriorityQueue` is internal.** It was public by accident.
+* **The protocol requirement changed.** Types conforming to `PrimalityTest` now implement `test(_:iterations:using:)` for `UInt64`; the `Int` overload is provided by the protocol extension.
+* **Probabilistic tests use random bases.** In 1.x, Fermat's probabilistic test used the bases 2 to `iterations`; it now picks random bases, like Miller-Rabin.
+* **Deterministic Miller-Rabin is fast.** It now uses twelve fixed bases instead of `n - 1` of them, and the results are exact for all 64-bit numbers.
+
+See [CHANGELOG.md](CHANGELOG.md) for the full list of changes.
 
 ## Contributing
 
-This framework has been developed to be used as test and demonstration code. Therefore, it's really far from being complete in any sense. Please don't hesitate to ask for additional demonstration code, or forking this repository if you want to use it for you own tests. In any case, if you feel that you can contribute to it in any way, don't hesitate to open an issue or a pull request with your idea, and we'll be happy to read and discuss it!
+This package has been developed to be used as test and demonstration code. Therefore, it's really far from being complete in any sense. Please don't hesitate to ask for additional demonstration code, or forking this repository if you want to use it for your own tests. In any case, if you feel that you can contribute to it in any way, don't hesitate to open an issue or a pull request with your idea, and we'll be happy to read and discuss it!
+
+### Running the tests
+
+```
+swift test --skip MathPrimalityPerformanceTests     # unit tests (Swift Testing)
+swift test -c release --filter MathPrimalityPerformanceTests # performance tests (XCTest)
+```
+
+To generate an LCOV coverage report like the one CI uploads to Coveralls:
+
+```
+swift test --enable-code-coverage --skip MathPrimalityPerformanceTests
+scripts/coverage-lcov.sh
+```
 
 ### Code styling guide and formatter
 
-We follow the [Ray Wenderlich Swift Style Guide](https://github.com/raywenderlich/swift-style-guide), except for the [Spacing](https://github.com/raywenderlich/swift-style-guide#spacing) section: we use **4 spaces** instead of 2 to indent.
+We follow the [Kodeco (formerly Ray Wenderlich) Swift Style Guide](https://github.com/kodecocodes/swift-style-guide), except for the [Spacing](https://github.com/kodecocodes/swift-style-guide#spacing) section: we use **4 spaces** instead of 2 to indent.
 
-To enforce the guidelines in the aforementioned code style guide, we use [SwiftFormat](https://github.com/nicklockwood/SwiftFormat). The set of rules is checked into this repository in the file `.swiftformat`. Before pushing any code, please follow the instructions in [How do I install it?](https://github.com/nicklockwood/SwiftFormat/#how-do-i-install-it) to install `SwiftFormat` and execute the following command in the root directory of the project:
+To enforce the guidelines in the aforementioned code style guide, we use [SwiftFormat](https://github.com/nicklockwood/SwiftFormat). The set of rules is checked into this repository in the file `.swiftformat`, and CI checks it on every pull request. Before pushing any code, please [install SwiftFormat](https://github.com/nicklockwood/SwiftFormat#how-do-i-install-it) and execute the following command in the root directory of the project:
 ```
-swiftformat . --config .swiftformat --swiftversion 5.0
+swiftformat .
 ```
 
 This will re-format every `*.swift` file inside the project folder to follow the guidelines.
 
 ## Acknowledgments
 
-Part of the code in this framework comes from other frameworks in GitHub, some of those not maintained anymore.
+Part of the code in this package comes from other projects in GitHub, some of those not maintained anymore.
 * [Project Euler Swift](https://github.com/CAD97/ProjectEulerSwift) contains the original implementations of `Heap`, `PriorityQueue` and `Eratosthenes Sieve`.

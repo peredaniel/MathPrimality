@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SwiftFormat
+        run: brew install swiftformat
+      - name: Check formatting
+        run: swiftformat --lint .
+
+  test-macos:
+    name: Test (macOS) and coverage
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run tests
+        run: swift test --enable-code-coverage --skip MathPrimalityPerformanceTests
+      - name: Export coverage
+        run: scripts/coverage-lcov.sh coverage.lcov
+      - name: Upload coverage to Coveralls
+        uses: coverallsapp/github-action@v2
+        with:
+          file: coverage.lcov
+          format: lcov
+
+  test-linux:
+    name: Test (Linux, Swift ${{ matrix.swift }})
+    runs-on: ubuntu-latest
+    container: swift:${{ matrix.swift }}
+    strategy:
+      fail-fast: false
+      matrix:
+        swift: ["6.0", "latest"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run tests
+        run: swift test --skip MathPrimalityPerformanceTests
+
+  build-platforms:
+    name: Build (${{ matrix.platform }})
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: ["iOS Simulator", "tvOS Simulator", "watchOS Simulator"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build package
+        run: >
+          xcodebuild build
+          -scheme MathPrimality
+          -destination "generic/platform=${{ matrix.platform }}"
+          -quiet
+
+  example-app:
+    name: Build example app
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build OptimusPrime
+        run: >
+          xcodebuild build
+          -project Example/OptimusPrime.xcodeproj
+          -scheme OptimusPrime
+          -destination "generic/platform=iOS Simulator"
+          CODE_SIGNING_ALLOWED=NO
+          -quiet
+
+  performance:
+    name: Performance tests
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run performance tests
+        run: swift test -c release --filter MathPrimalityPerformanceTests
