@@ -48,4 +48,12 @@ struct FermatPrimalityTestTests {
         #expect(FermatPrimalityTest.test(1_000_000_007, iterations: 5, using: &generator))
         #expect(!FermatPrimalityTest.test(1_000_000_009 * 3, iterations: 5, using: &generator))
     }
+
+    /// About 43% of the bases in 2...559 share a factor with 561 = 3 · 11 · 17, and as a Carmichael number 561
+    /// passes every coprime base, so all 100 rounds run and some random draws are retried.
+    @Test("Retries random bases that are not coprime to n")
+    func retriesNonCoprimeBases() {
+        var generator = SeededGenerator(seed: 561)
+        #expect(FermatPrimalityTest.test(UInt64(561), iterations: 100, using: &generator))
+    }
 }

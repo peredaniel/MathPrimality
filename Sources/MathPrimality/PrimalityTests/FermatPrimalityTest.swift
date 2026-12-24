@@ -44,9 +44,10 @@ public enum FermatPrimalityTest: PrimalityTest {
         for n: UInt64,
         using generator: inout some RandomNumberGenerator
     ) -> UInt64 {
-        while true {
-            let a = UInt64.random(in: 2...(n - 2), using: &generator)
-            if ModularArithmetic.gcd(a, n) == 1 { return a }
-        }
+        var a: UInt64
+        repeat {
+            a = UInt64.random(in: 2...(n - 2), using: &generator)
+        } while ModularArithmetic.gcd(a, n) != 1
+        return a
     }
 }
