@@ -1,5 +1,7 @@
 //  Copyright © 2019 Pedro Daniel Prieto Martínez. Distributed under MIT License.
 
+import Foundation
+
 public protocol PrimalityTest {
     static func test(_ n: Int, iterations k: Int) -> Bool
 }

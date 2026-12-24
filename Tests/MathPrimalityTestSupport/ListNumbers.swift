@@ -2,8 +2,8 @@
 
 import Foundation
 
-class PrimeList {
-    enum Limit: Int {
+public final class PrimeList {
+    public enum Limit: Int {
         case upTo100000 = 0
 
         var filename: String {
@@ -13,12 +13,12 @@ class PrimeList {
         }
     }
 
-    let primes: [Int]
+    public let primes: [Int]
 
-    init(_ limit: Limit) {
+    public init(_ limit: Limit) {
         var primes = [Int]()
         if limit.rawValue <= Limit.upTo100000.rawValue,
-            let url = Bundle(for: PrimeList.self).url(forResource: Limit.upTo100000.filename, withExtension: "json"),
+            let url = Bundle.module.url(forResource: Limit.upTo100000.filename, withExtension: "json"),
             let data = try? Data(contentsOf: url) {
             primes += (try? JSONDecoder().decode([Int].self, from: data)) ?? []
         }
@@ -26,8 +26,8 @@ class PrimeList {
     }
 }
 
-enum CarmichaelNumbersList {
-    static let numbers = [
+public enum CarmichaelNumbersList {
+    public static let numbers = [
         561, 1105, 1729, 2465, 2821, 6601, 8911, 10585, 15841, 29341, 41041, 46657, 52633, 62745, 63973, 75361
     ]
 }

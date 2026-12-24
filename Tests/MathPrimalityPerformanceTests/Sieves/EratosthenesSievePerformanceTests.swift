@@ -1,6 +1,7 @@
 //  Copyright © 2019 Pedro Daniel Prieto Martínez. Distributed under MIT License.
 
 @testable import MathPrimality
+import MathPrimalityTestSupport
 import XCTest
 
 class EratosthenesSievePerformanceTests: XCTestCase {
