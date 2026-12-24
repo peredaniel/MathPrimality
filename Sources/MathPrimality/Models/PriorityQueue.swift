@@ -1,6 +1,6 @@
 //
 //  Various algorithms modified from https://github.com/raywenderlich/swift-algorithm-club
-//  Adapted to Swift 5.0 from https://github.com/CAD97/ProjectEulerSwift/blob/master/ProjectEuler/DataStructures.swift
+//  Adapted from https://github.com/CAD97/ProjectEulerSwift/blob/master/ProjectEuler/DataStructures.swift
 //
 /*
  Copyright (c) 2016 Matthijs Hollemans and contributors
@@ -32,34 +32,34 @@
 /// Just like a heap can be a max-heap or min-heap, the queue can be a max-priority
 /// queue (largest element first) or a min-priority queue (smallest element first).
 ///
-public struct PriorityQueue<T> {
+struct PriorityQueue<T> {
     private var heap: Heap<T>
 
     /*
      To create a max-priority queue, supply a > sort function. For a min-priority
      queue, use <.
      */
-    public init(sort: @escaping (T, T) -> Bool) {
+    init(sort: @escaping (T, T) -> Bool) {
         heap = Heap(sort: sort)
     }
 
-    public var isEmpty: Bool {
+    var isEmpty: Bool {
         return heap.isEmpty
     }
 
-    public var count: Int {
+    var count: Int {
         return heap.count
     }
 
-    public func peek() -> T? {
+    func peek() -> T? {
         return heap.peek()
     }
 
-    public mutating func enqueue(_ element: T) {
+    mutating func enqueue(_ element: T) {
         heap.insert(element)
     }
 
-    public mutating func dequeue() -> T? {
+    mutating func dequeue() -> T? {
         return heap.remove()
     }
 
@@ -68,18 +68,18 @@ public struct PriorityQueue<T> {
      the new priority should be larger than the old one; in a min-priority queue
      it should be smaller.
      */
-    public mutating func changePriority(index i: Int, value: T) {
+    mutating func changePriority(index i: Int, value: T) {
         return heap.replace(index: i, value: value)
     }
 
-    public mutating func replaceTop(with value: T) {
+    mutating func replaceTop(with value: T) {
         heap.elements[0] = value
         heap.shiftDown()
     }
 }
 
 extension PriorityQueue where T: Equatable {
-    public func index(of element: T) -> Int? {
+    func index(of element: T) -> Int? {
         return heap.index(of: element)
     }
 }

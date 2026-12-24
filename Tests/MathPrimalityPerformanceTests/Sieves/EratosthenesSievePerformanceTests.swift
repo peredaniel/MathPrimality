@@ -31,11 +31,14 @@ class EratosthenesSievePerformanceTests: XCTestCase {
     }
 
     func testPerformanceUnboundSieveComputingPrimeNumber1_000_001After1_000_000() {
+        // An iterator keeps the state of the unbounded sieve, so the primes already computed are not recomputed.
         let numberOfPrimes = 78498
-        let sieve = EratosthenesSieve().prefix(numberOfPrimes)
-        _ = sieve.max()
+        var primes = EratosthenesSieve().makeIterator()
+        for _ in 0..<numberOfPrimes {
+            _ = primes.next()
+        }
         measure {
-            _ = sieve.prefix(1).max()
+            _ = primes.next()
         }
     }
 }

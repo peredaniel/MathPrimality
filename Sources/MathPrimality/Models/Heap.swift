@@ -1,6 +1,6 @@
 //
 //  Various algorithms modified from https://github.com/raywenderlich/swift-algorithm-club
-//  Adapted to Swift 5.0 from https://github.com/CAD97/ProjectEulerSwift/blob/master/ProjectEuler/DataStructures.swift
+//  Adapted from https://github.com/CAD97/ProjectEulerSwift/blob/master/ProjectEuler/DataStructures.swift
 //
 /*
  Copyright (c) 2016 Matthijs Hollemans and contributors

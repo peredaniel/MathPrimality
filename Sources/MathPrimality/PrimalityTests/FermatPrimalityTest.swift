@@ -1,34 +1,52 @@
 //  Copyright © 2019 Pedro Daniel Prieto Martínez. Distributed under MIT License.
 
+/// The Fermat primality test.
+///
+/// An academic example of primality testing based on the converse of
+/// [Fermat's little theorem](https://en.wikipedia.org/wiki/Fermat%27s_little_theorem): if `n` is prime, then
+/// `a^(n-1) ≡ 1 (mod n)` for every base `a` coprime to `n`.
+///
+/// Only bases coprime to `n` are considered, so [Carmichael numbers](https://en.wikipedia.org/wiki/Carmichael_number)
+/// always pass the test even though they are composite.
+///
+/// - With `iterations == 0` the test checks every base in `2...(n - 2)`. This is exhaustive but takes `O(n log n)`
+///   time, so it is only practical for small numbers.
+/// - With `iterations > 0` the test checks that many random bases coprime to `n`.
+///
+/// - Returns: `true` if `n` is probably prime (or a Carmichael number), `false` if it is composite.
 public enum FermatPrimalityTest: PrimalityTest {
-    /*
-     Fermat Primality Test.
-     An academic example of a primality testing using the inverse of Fermat's Theorem.
-     This algorithm fails with the Carmichael Numbers (https://en.wikipedia.org/wiki/Carmichael_number)
-     Since this is a probabilistic algorithm, it needs to be executed multiple times to increase accuracy.
-     To use the deterministic version, execute the algorithm with 0 iterations.
+    public static func test<R: RandomNumberGenerator>(
+        _ n: UInt64,
+        iterations k: Int,
+        using generator: inout R
+    ) -> Bool {
+        precondition(k >= 0, "The number of iterations must not be negative")
+        if n == 2 || n == 3 { return true }
+        guard n > 3, n & 1 == 1 else { return false }
 
-     Inputs:
-     n: UInt64 { target integer to be tested for primality }
-     k: Int    { optional. number of iterations }
+        if k == 0 {
+            return (2...(n - 2)).allSatisfy { isWitnessOfPrimality($0, for: n) }
+        }
 
-     Outputs:
-     true      { probably prime or Carmichael number }
-     false     { composite }
-     */
-    public static func test(_ n: Int, iterations k: Int = 0) -> Bool {
-        guard n != 2 else { return true }
-        guard n > 2, n % 2 == 1 else { return false }
-
-        let convertedNumber = UInt64(n)
-        let numberOfIterations: UInt64 = k != 0 ? UInt64(k) : (convertedNumber - 2)
-
-        for a in 2...numberOfIterations {
-            if gcd(a, convertedNumber) != 1 { continue }
-            let x = powmod64(a, convertedNumber - 1, convertedNumber)
-            if x == 1 { continue }
-            else { return false }
+        for _ in 0..<k {
+            guard isWitnessOfPrimality(randomCoprimeBase(for: n, using: &generator), for: n) else { return false }
         }
         return true
+    }
+
+    private static func isWitnessOfPrimality(_ a: UInt64, for n: UInt64) -> Bool {
+        guard ModularArithmetic.gcd(a, n) == 1 else { return true }
+        return ModularArithmetic.power(a, n - 1, modulus: n) == 1
+    }
+
+    /// A random base in `2...(n - 2)` coprime to `n`. Requires `n > 3`.
+    private static func randomCoprimeBase<R: RandomNumberGenerator>(
+        for n: UInt64,
+        using generator: inout R
+    ) -> UInt64 {
+        while true {
+            let a = UInt64.random(in: 2...(n - 2), using: &generator)
+            if ModularArithmetic.gcd(a, n) == 1 { return a }
+        }
     }
 }

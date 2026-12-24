@@ -1,90 +1,134 @@
 //
 //  Original implementation: https://github.com/CAD97/ProjectEulerSwift/blob/master/ProjectEuler/PrimeSequence.swift
 //  Added comments from: https://codereview.stackexchange.com/questions/136019/unbounded-sieve-of-eratosthenes-in-swift
-//  Adapted to Swift 5.0.
 //
 
-public struct EratosthenesSieve: Sequence {
-    public let iterator: AnyIterator<Int>
+/// The sequence of prime numbers, generated with the sieve of Eratosthenes.
+///
+/// `EratosthenesSieve` is a value type: every call to `makeIterator()` starts again from 2, so the same sieve can be
+/// iterated as many times as needed. To keep computing primes where a previous computation stopped, hold on to an
+/// iterator instead:
+///
+/// ```swift
+/// var primes = EratosthenesSieve().makeIterator()
+/// let first = primes.next()  // 2
+/// let second = primes.next() // 3
+/// ```
+public struct EratosthenesSieve: Sequence, Sendable {
+    private let limit: Int?
 
-    /// Creates a sequence of primes up to (and including) `limit`.
+    /// The sequence of primes up to and including `limit`.
+    ///
+    /// The bounded sieve allocates `limit + 1` flags up front and is much faster than the unbounded one.
     public init(upTo limit: Int) {
-        iterator = AnyIterator(EratosthenesIterator(upTo: limit))
+        self.limit = limit
     }
 
-    /// Creates an "infinite" sequence of prime numbers.
+    /// The unbounded sequence of prime numbers.
+    ///
+    /// Use `prefix(_:)` or `prefix(while:)` to take a finite number of primes.
     public init() {
-        iterator = AnyIterator(UnboundedSieve())
+        limit = nil
     }
 
-    public func makeIterator() -> AnyIterator<Int> {
-        return iterator
-    }
-}
-
-///
-/// Lazy, Unbounded, Sieve of Erathosthenes.
-///
-/// See https://www.cs.hmc.edu/~oneill/papers/Sieve-JFP.pdf
-///
-private struct UnboundedSieve: IteratorProtocol {
-    private var sieve: PriorityQueue<PrimeCounter>
-    private var counter = 2
-
-    init() {
-        sieve = PriorityQueue { $0.composite < $1.composite }
+    public func makeIterator() -> Iterator {
+        Iterator(limit: limit)
     }
 
-    private struct PrimeCounter {
-        let prime: Int
-        var composite: Int
-        func next() -> PrimeCounter {
-            return PrimeCounter(prime: prime, composite: composite + 2 * prime)
-        }
-    }
+    /// An iterator over the primes of an ``EratosthenesSieve``.
+    public struct Iterator: IteratorProtocol {
+        // Exactly one of these is non-nil. Optional chaining mutates them in place, which avoids copying the
+        // bounded sieve's flags on every call to `next()`.
+        private var bounded: BoundedSieve?
+        private var unbounded: UnboundedSieve?
 
-    mutating func next() -> Int? {
-        if counter == 2 {
-            counter = 3
-            return 2
-        }
-
-        while let catcher = sieve.peek(), catcher.composite == counter {
-            while let catcher = sieve.peek(), catcher.composite == counter {
-                sieve.replaceTop(with: catcher.next())
+        fileprivate init(limit: Int?) {
+            if let limit {
+                bounded = BoundedSieve(upTo: limit)
+            } else {
+                unbounded = UnboundedSieve()
             }
-            counter += 2
         }
-        defer {
-            sieve.enqueue(PrimeCounter(prime: counter, composite: counter * counter))
-            counter += 2
+
+        public mutating func next() -> Int? {
+            if bounded != nil {
+                return bounded?.next()
+            }
+            return unbounded?.next()
         }
-        return counter
     }
 }
 
-private struct EratosthenesIterator: IteratorProtocol {
-    let limit: Int
-    var composite: [Bool]
-    var current = 2
+/// The classic sieve of Eratosthenes over `2...limit`.
+private struct BoundedSieve: IteratorProtocol {
+    private let limit: Int
+    private var isComposite: [Bool]
+    private var current = 2
 
-    init(upTo n: Int) {
-        limit = n
-        composite = [Bool](repeating: false, count: n + 1)
+    init(upTo limit: Int) {
+        self.limit = limit
+        isComposite = [Bool](repeating: false, count: max(limit + 1, 0))
     }
 
     mutating func next() -> Int? {
         while current <= limit {
-            if !composite[current] {
-                let prime = current
+            defer { current += 1 }
+            guard !isComposite[current] else { continue }
+
+            // Every composite below current² has a smaller prime factor, so it is already marked.
+            if current <= limit / current {
                 for multiple in stride(from: current * current, through: limit, by: current) {
-                    composite[multiple] = true
+                    isComposite[multiple] = true
                 }
-                current += 1
-                return prime
             }
-            current += 1
+            return current
         }
         return nil
+    }
+}
+
+/// Lazy, unbounded sieve of Eratosthenes.
+///
+/// See https://www.cs.hmc.edu/~oneill/papers/Sieve-JFP.pdf
+private struct UnboundedSieve: IteratorProtocol {
+    /// The next odd multiple of a prime that the sieve will cross out.
+    private struct PrimeCounter {
+        let prime: Int
+        let composite: Int
+
+        /// The following odd multiple of `prime`, or `nil` if it does not fit in an `Int`.
+        func next() -> PrimeCounter? {
+            let (composite, overflow) = composite.addingReportingOverflow(2 * prime)
+            return overflow ? nil : PrimeCounter(prime: prime, composite: composite)
+        }
+    }
+
+    private var sieve = PriorityQueue<PrimeCounter> { $0.composite < $1.composite }
+    private var candidate = 2
+
+    mutating func next() -> Int? {
+        if candidate == 2 {
+            candidate = 3
+            return 2
+        }
+
+        while let counter = sieve.peek(), counter.composite == candidate {
+            while let counter = sieve.peek(), counter.composite == candidate {
+                if let next = counter.next() {
+                    sieve.replaceTop(with: next)
+                } else {
+                    _ = sieve.dequeue()
+                }
+            }
+            candidate += 2
+        }
+
+        let prime = candidate
+        let (square, overflow) = prime.multipliedReportingOverflow(by: prime)
+        if !overflow {
+            sieve.enqueue(PrimeCounter(prime: prime, composite: square))
+        }
+        candidate += 2
+        return prime
     }
 }
