@@ -4,7 +4,7 @@
 import MathPrimalityTestSupport
 import XCTest
 
-class FermatPrimalityTestPerformanceTests: XCTestCase {
+final class FermatPrimalityTestPerformanceTests: XCTestCase {
     lazy var carmichaelNumbers = CarmichaelNumbersList.numbers
     lazy var compositeNonCarmichaelNumbers = Array(Set(1...100000).subtracting(Set(primes)).subtracting(Set(carmichaelNumbers)))
     lazy var primes = PrimeList(.upTo100000).primes

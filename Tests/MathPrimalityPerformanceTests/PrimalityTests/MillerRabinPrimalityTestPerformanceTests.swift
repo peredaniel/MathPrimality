@@ -4,7 +4,7 @@
 import MathPrimalityTestSupport
 import XCTest
 
-class MillerRabinPrimalityTestPerformanceTests: XCTestCase {
+final class MillerRabinPrimalityTestPerformanceTests: XCTestCase {
     lazy var compositeNumbers = Array(Set(1...100000).subtracting(Set(primes)))
     lazy var primes = PrimeList(.upTo100000).primes
 

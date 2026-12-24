@@ -4,7 +4,7 @@
 import MathPrimalityTestSupport
 import XCTest
 
-class EratosthenesSievePerformanceTests: XCTestCase {
+final class EratosthenesSievePerformanceTests: XCTestCase {
     func testPerformanceSieveComputingSumOfPrimesUpTo1_000_000() {
         let limit = 1000000
         measure {
