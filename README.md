@@ -188,9 +188,11 @@ swift test -c release --filter MathPrimalityPerformanceTests # performance tests
 To generate an LCOV coverage report like the one CI uploads to Coveralls:
 
 ```
-swift test --enable-code-coverage --skip MathPrimalityPerformanceTests
+swift test --no-parallel --enable-code-coverage --skip MathPrimalityPerformanceTests
 scripts/coverage-lcov.sh
 ```
+
+Run the tests serially when measuring coverage: the coverage counters are not atomic, so parallel tests can corrupt them.
 
 ### Code styling guide and formatter
 

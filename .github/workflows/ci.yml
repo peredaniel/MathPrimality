@@ -30,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Run tests
-        run: swift test --enable-code-coverage --skip MathPrimalityPerformanceTests
+        run: swift test --no-parallel --enable-code-coverage --skip MathPrimalityPerformanceTests
       - name: Export coverage
         run: scripts/coverage-lcov.sh coverage.lcov
       - name: Upload coverage to Coveralls
